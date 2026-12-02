@@ -1,5 +1,5 @@
 /* Logika subtitle tanpa efek samping: teks .ass (diedit di Aegisub) -> baris subtitle, segmen, waktu kutipan.
-   Aturan file .ass (lihat juga komentar di kepala "Timeline 1.ass"):
+   Aturan file .ass (lihat juga komentar di kepala video/wawancara.ass):
    - satu baris Dialogue = satu baris subtitle; baris Comment dilewati
    - Style = pembicara: "Pewawancara" (P) atau "Narasumber" (N); isi Style (font, ukuran, warna, kotak) = gaya di web dan video PPTX
    - timing per kata dari tag karaoke {\k..}; baris tanpa tag: waktu dibagi menurut panjang kata

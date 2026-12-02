@@ -58,7 +58,7 @@ export interface Sub {
   w: [number, string][];
 }
 
-/** Gaya subtitle satu pembicara, diambil dari Style di "Timeline 1.ass" (warna CSS). */
+/** Gaya subtitle satu pembicara, diambil dari Style di video/wawancara.ass (warna CSS). */
 export interface SubStyle {
   /** warna kata yang sudah diucapkan (PrimaryColour) */
   on: string;

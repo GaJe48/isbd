@@ -59,8 +59,8 @@ describe('style', () => {
   });
 });
 
-describe('subtitle dari Timeline 1.ass', async () => {
-  const r = buildSubtitles(await Bun.file(path.join(import.meta.dir, '..', '..', 'Timeline 1.ass')).text());
+describe('subtitle dari video/wawancara.ass', async () => {
+  const r = buildSubtitles(await Bun.file(path.join(import.meta.dir, '..', '..', 'video', 'wawancara.ass')).text());
 
   test('tidak ada peringatan', () => {
     expect(r.warnings).toEqual([]);

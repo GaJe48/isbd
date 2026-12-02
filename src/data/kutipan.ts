@@ -1,4 +1,4 @@
-/* Kutipan kunci slide 31, urut sesuai tampilan. Waktunya diambil dari baris "kutipan <n>" di "Timeline 1.ass"
+/* Kutipan kunci slide 31, urut sesuai tampilan. Waktunya diambil dari baris "kutipan <n>" di video/wawancara.ass
    (kolom Effect di Aegisub), lalu digabung oleh bun run subs ke src/data/subs.ts. */
 export interface Kutipan {
   /** teks rapi yang ditampilkan di slide */

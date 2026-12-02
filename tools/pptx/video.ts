@@ -1,6 +1,6 @@
-/* Video wawancara untuk PPTX: subtitle karaoke dari "Timeline 1.ass" dibakar ke video lewat ffmpeg/libass,
+/* Video wawancara untuk PPTX: subtitle karaoke dari video/wawancara.ass dibakar ke video lewat ffmpeg/libass,
    karena PowerPoint tidak bisa menjalankan subtitle per kata seperti slide 29 di web.
-   Teks, timing, dan gaya (font, ukuran, warna, kotak, margin) semuanya dari "Timeline 1.ass".
+   Teks, timing, dan gaya (font, ukuran, warna, kotak, margin) semuanya dari video/wawancara.ass.
    Hasil: out/pptx/wawancara.mp4 (dipakai build.ts kalau ada). Pakai: bun tools/pptx/video.ts [--ass] */
 import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -9,9 +9,9 @@ import { buildSubtitles, STYLE_FIELDS, type AssStyle } from '../subtitle/core';
 const ROOT = path.resolve(import.meta.dir, '..', '..');
 const OUT = path.join(ROOT, 'out', 'pptx');
 mkdirSync(OUT, { recursive: true });
-const { subs: SUBS, styles, warnings } = buildSubtitles(await Bun.file(path.join(ROOT, 'Timeline 1.ass')).text());
-warnings.forEach(w => console.warn(`! Timeline 1.ass ${w}`));
-const SRC = [path.join(ROOT, 'Timeline 1.mp4'), path.join(ROOT, 'media', 'wawancara.mp4')].find(f => existsSync(f))!;
+const { subs: SUBS, styles, warnings } = buildSubtitles(await Bun.file(path.join(ROOT, 'video', 'wawancara.ass')).text());
+warnings.forEach(w => console.warn(`! video/wawancara.ass ${w}`));
+const SRC = [path.join(ROOT, 'video', 'wawancara.mp4'), path.join(ROOT, 'video', 'wawancara-web.mp4')].find(f => existsSync(f))!;
 
 const ts = (t: number) => {
   t = Math.max(0, t);
@@ -53,12 +53,12 @@ ${SUBS.map((L, i) => {
     `Dialogue: 1,${ts(start)},${ts(end)},${st},,0,0,0,,${kara(L.w[0][0] - start)}${k}`;
 }).join('\n')}
 `;
-await Bun.write(path.join(OUT, 'wawancara.ass'), ass);
+await Bun.write(path.join(OUT, 'wawancara-pptx.ass'), ass);
 if (process.argv.includes('--ass')) process.exit(0); // hanya tulis .ass (untuk mencoba gaya)
 
 // jalan di out/pptx supaya jalur filter subtitles tidak memuat "C:" (titik dua = pemisah opsi ffmpeg)
 const args = ['-y', '-hide_banner', '-loglevel', 'error', '-stats', '-i', SRC,
-  '-vf', 'scale=1280:720:flags=lanczos,subtitles=wawancara.ass:fontsdir=fonts',
+  '-vf', 'scale=1280:720:flags=lanczos,subtitles=wawancara-pptx.ass:fontsdir=fonts',
   '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-pix_fmt', 'yuv420p',
   '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', 'wawancara.mp4'];
 const p = Bun.spawn(['ffmpeg', ...args], { cwd: OUT, stdout: 'inherit', stderr: 'inherit' });

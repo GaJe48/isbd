@@ -1,10 +1,10 @@
-/* "Timeline 1.ass" (Aegisub) -> src/data/subs.ts. Pakai: bun run subs  (membuat subtitle lalu build ulang) */
+/* video/wawancara.ass (Aegisub) -> src/data/subs.ts. Pakai: bun run subs  (membuat subtitle lalu build ulang) */
 import path from 'node:path';
 import { KUTIPAN } from '../../src/data/kutipan';
 import { assColor, buildSubtitles, cssColor, type AssStyle } from './core';
 
 const ROOT = path.resolve(import.meta.dir, '..', '..');
-const ASS = path.join(ROOT, 'Timeline 1.ass');
+const ASS = path.join(ROOT, 'video', 'wawancara.ass');
 const OUT = path.join(ROOT, 'src', 'data', 'subs.ts');
 
 const r = buildSubtitles(await Bun.file(ASS).text());
@@ -18,7 +18,7 @@ const css = (s: AssStyle) => ({
   box: s.borderStyle === 3 ? cssColor(s.outline) : 'transparent', px: Math.round(s.size / 1.3), italic: s.italic,
 });
 
-await Bun.write(OUT, `// Dibuat otomatis oleh tools/subtitle/cli.ts dari "Timeline 1.ass". Jangan diedit langsung: jalankan bun run subs.
+await Bun.write(OUT, `// Dibuat otomatis oleh tools/subtitle/cli.ts dari video/wawancara.ass. Jangan diedit langsung: jalankan bun run subs.
 import type { Quote, Segment, Sub, SubStyle } from '../types';
 
 export const SUBS: Sub[] = ${JSON.stringify(r.subs)};

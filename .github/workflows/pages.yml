@@ -41,7 +41,7 @@ jobs:
           mkdir _site
           cp -r index.html assets _site/
           touch _site/.nojekyll
-          if [ -f media/wawancara.mp4 ]; then mkdir -p _site/media && cp media/wawancara.mp4 _site/media/; fi
+          if [ -f video/wawancara-web.mp4 ]; then mkdir -p _site/video && cp video/wawancara-web.mp4 _site/video/; fi
 
       - uses: actions/upload-pages-artifact@v3
         with:

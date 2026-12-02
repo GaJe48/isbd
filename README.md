@@ -5,7 +5,7 @@ Presentasi web ISBD (41 slide, GSAP) dengan video wawancara dan subtitle karaoke
 ## Presentasi
 
 Buka `index.html` di Chrome/Edge/Brave (klik dua kali), tekan **F** untuk layar penuh.
-Yang perlu dibawa: `index.html`, folder `assets/`, dan `Timeline 1.mp4`. Bun tidak diperlukan saat presentasi.
+Yang perlu dibawa: `index.html`, folder `assets/`, dan folder `video/` (berisi `wawancara.mp4`). Bun tidak diperlukan saat presentasi.
 
 Tombol: → / Spasi / klik = lanjut · ← = mundur · O = ikhtisar · N = catatan pembicara · `12` + Enter = lompat ke slide 12.
 
@@ -15,7 +15,7 @@ Tombol: → / Spasi / klik = lanjut · ← = mundur · O = ikhtisar · N = catat
 bun install
 bun run dev      # build dev + build ulang otomatis + server di http://localhost:5173
 bun run build    # build final -> assets/app.js + assets/app.css (jalankan sebelum presentasi)
-bun run subs     # Timeline 1.ass -> src/data/subs.ts, lalu build
+bun run subs     # video/wawancara.ass -> src/data/subs.ts, lalu build
 bun run test     # uji alat subtitle
 bun run check    # cek tipe TypeScript
 ```
@@ -34,8 +34,9 @@ Dibuat supaya terbaca dari jauh saat diproyeksikan. Panggung 1920 px, jadi 1pt P
 
 ## Subtitle video wawancara
 
-Sumbernya `Timeline 1.ass`, diedit dengan [Aegisub](https://aegisub.org). Video ikut terbuka otomatis kalau
-`Timeline 1.mp4` ada di folder yang sama. Setelah menyimpan, jalankan `bun run subs`.
+Sumbernya `video/wawancara.ass`, diedit dengan [Aegisub](https://aegisub.org). Video ikut terbuka otomatis kalau
+`video/wawancara.mp4` ada di folder yang sama. Setelah menyimpan, jalankan `bun run subs`.
+Kalau mengekspor ulang video dari editor, simpan sebagai `video/wawancara.mp4`.
 
 - Satu baris Dialogue = satu baris subtitle di layar. Baris yang dijadikan Comment tidak ditampilkan.
 - Style = pembicara: **Pewawancara** (ungu) atau **Narasumber** (putih).
@@ -63,7 +64,7 @@ Hasil: `out/pptx/presentasi.pptx`. Satu slide PowerPoint per langkah klik, tanpa
 font Archivo + Atkinson Hyperlegible Next ditanam di dalam file (tidak perlu di-install), video wawancara dengan subtitle tertanam.
 
 ```bash
-bun run pptx:video   # sekali saja (atau setelah subtitle berubah): Timeline 1.mp4 + Timeline 1.ass -> out/pptx/wawancara.mp4
+bun run pptx:video   # sekali saja (atau setelah subtitle berubah): video/wawancara.mp4 + .ass -> out/pptx/wawancara.mp4
 bun run pptx         # ekspor dari browser (Edge) -> buat font tertanam -> tulis presentasi.pptx
 bun run pptx:cek     # render lewat PowerPoint dan bandingkan dengan web -> out/pptx/cmp/N.png (kiri web, kanan PPT)
 ```
@@ -80,7 +81,8 @@ src/
   types.ts             SlideDef, Orb, Sub, ...
   engine/              navigasi, orb latar, HUD/catatan/ikhtisar, input, boot
   fx/                  helper animasi (FX.rise, FX.count, ...), templat HTML, svgText
-  slides/              satu slide = NN-nama.ts + NN-nama.css; urutan di index.ts
+  slides/              index.ts = urutan slide; satu folder per babak (00-pembuka ... 09-penutup),
+                       satu slide = NN-nama.ts + NN-nama.css
   data/info.ts         nama kelompok, anggota, dosen
   data/kutipan.ts      teks kutipan kunci slide 31
   data/subs.ts         dibuat otomatis oleh bun run subs (jangan diedit)
@@ -90,8 +92,10 @@ tools/
   subtitle/            core.ts (pembaca .ass), cli.ts, core.test.ts
   pptx/                export.ts + extract.ts (browser -> dump.json), fonts.py (font tertanam), build.ts (-> .pptx),
                        video.ts (subtitle dibakar ke video), render.ps1 + compare.ts (cek hasil)
-assets/                font, gambar, dan hasil build
-media/                 video wawancara versi web (cadangan kalau Timeline 1.mp4 tidak ada)
+assets/                font, gambar, dan hasil build (app.js, app.css)
+video/                 wawancara.ass (subtitle), wawancara.mp4 (master, tidak masuk git),
+                       wawancara-web.mp4 (versi kecil untuk GitHub Pages / cadangan)
+docs/                  STORYBOARD.md (rancangan slide), materi-odgj.md (materi sumber)
 out/                   hasil ekspor PPTX (tidak masuk git)
 ```
 
